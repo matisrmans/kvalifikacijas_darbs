@@ -1,25 +1,37 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
 import { dashboard } from '@/routes';
+import { edit } from '@/routes/profile';
 
 export default function Dashboard() {
+    const { auth } = usePage().props;
+
     return (
         <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
+
+            <div className="flex h-full flex-1 flex-col gap-6 p-4">
+                <div>
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        Welcome, {auth.user?.name}
+                    </h1>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        Manage your account or head to the site.
+                    </p>
                 </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
+                <div className="flex flex-wrap gap-3">
+                    <Button asChild>
+                        <Link href="/">View website</Link>
+                    </Button>
+                    {auth.user?.is_admin ? (
+                        <Button asChild variant="outline">
+                            <Link href="/admin">Admin panel</Link>
+                        </Button>
+                    ) : null}
+                    <Button asChild variant="outline">
+                        <Link href={edit()}>Profile settings</Link>
+                    </Button>
                 </div>
             </div>
         </>
@@ -27,10 +39,5 @@ export default function Dashboard() {
 }
 
 Dashboard.layout = {
-    breadcrumbs: [
-        {
-            title: 'Dashboard',
-            href: dashboard(),
-        },
-    ],
+    breadcrumbs: [{ title: 'Dashboard', href: dashboard() }],
 };
