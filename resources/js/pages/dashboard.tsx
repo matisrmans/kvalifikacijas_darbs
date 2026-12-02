@@ -1,7 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { dashboard } from '@/routes';
-import { edit } from '@/routes/profile';
 
 export default function Dashboard() {
     const { auth } = usePage().props;
@@ -30,7 +28,7 @@ export default function Dashboard() {
                         </Button>
                     ) : null}
                     <Button asChild variant="outline">
-                        <Link href={edit()}>Profile settings</Link>
+                        <Link href="/profile">Profile settings</Link>
                     </Button>
                 </div>
             </div>
@@ -39,5 +37,5 @@ export default function Dashboard() {
 }
 
 Dashboard.layout = {
-    breadcrumbs: [{ title: 'Dashboard', href: dashboard() }],
+    breadcrumbs: [{ title: 'Dashboard', href: '/dashboard' }],
 };
