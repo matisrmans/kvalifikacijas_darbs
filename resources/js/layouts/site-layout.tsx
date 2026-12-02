@@ -47,10 +47,10 @@ const footerColumns = [
     },
 ];
 
-export default function SiteLayout({children}: Props) {
-    const {auth} = props;
-    const [MenuOpen, setMenuOpen] = useState(false);
+export default function SiteLayout({ children }: Props) {
+    const [menuOpen, setMenuOpen] = useState(false);
     const {props, url} = usePage();
+    const {auth} = props;
     const path = url.split('#')[0];
 
     const renderLink = (
@@ -58,17 +58,18 @@ export default function SiteLayout({children}: Props) {
         onClick?: () => void,
     ) => {
         const isActive = path === link.href;
-        const className = 'rounded-lg px-3 py-2 text-sm transition-colors md:rounded-none md:px-0 md:py-0 ${
+        const className = `rounded-lg px-3 py-2 text-sm transition-colors md:rounded-none md:px-0 md:py-0 ${
             isActive ? 'text-white' : 'text-white/70 hover:text-white'
-        }';
+        }`;
 
         if(link.href.includes('#')){
             return (
                 <a
                     key={link.label}
                     href={link.href}
-                    className={className}
                     onClick={onClick}
+                    className={className}
+                    
                 >
                     {link.label}
                 </a>
